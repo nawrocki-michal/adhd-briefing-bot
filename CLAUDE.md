@@ -8,6 +8,9 @@ Cel: działający, self-hostable bot na GitHubie, który realnie rozwiązuje cod
 
 ## ⚡ Aktualny stan (2026-08-30) — CZYTAJ NAJPIERW
 
+> 🏁 **Projekt zakończony 2026-12-18** (przejście na OpenBota). Repo zostaje jako portfolio;
+> sekcje „następne kroki" niżej są historyczne. Szczegóły: `docs/progress.md`.
+
 **MVP Faza C działa end-to-end lokalnie, z automatyczną codzienną dostawą.** Telegram bot:
 `/start` (onboarding) → briefing **codziennie o wybranej godzinie** (albo `/briefing` na żądanie):
 feedy → Haiku → ADHD-friendly briefing. Treści po **angielsku**. Jakość mierzona evalem: **~94–98/100**

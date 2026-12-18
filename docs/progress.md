@@ -1,5 +1,10 @@
 # ADHD Briefing App — Progress
 
+> 🏁 **Projekt zakończony: 2026-12-18.** Świadoma decyzja, nie porzucenie. Do codziennych briefingów
+> używam teraz OpenBota — po prostu prościej. Bot nie będzie dalej rozwijany; repo zostaje publiczne
+> jako zapis tego, jak powstał (architektura agenta, eval harness, kontrola kosztów).
+> Otwarte punkty niżej (hosting, przeklik M5 na żywo, Batch API) **nie będą realizowane**.
+
 **Ostatnia aktualizacja:** 2026-08-30
 **Status:** MVP Faza C (Capture) działa end-to-end + eval harness + **scheduler (M5)**.
 Pozostało: **decyzja hostingowa** (jedyna rzecz między nami a botem 24/7).

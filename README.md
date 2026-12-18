@@ -4,7 +4,18 @@ A self-hostable Telegram bot that turns the blogs and feeds you care about into 
 
 It's built around a simple insight: people with ADHD don't have a *reading* problem, they have a *starting* and *filtering* problem. Ten open tabs never get read. One five-item briefing does. The bot does the filtering and summarizing so the only thing left is to read five short blurbs.
 
-> Status: **MVP works end-to-end locally** (onboarding → fetch → summarize → deliver), with automatic daily delivery at your chosen time. Summary quality is measured with an LLM-as-judge eval harness (~94–98/100). Remaining before a hands-off self-host: an always-on hosting decision.
+## How it was built: decisions and numbers
+
+- **Framed the problem before the solution.** People with ADHD don't have a reading problem, they have a starting and filtering problem. So the product is one five-item briefing, not a better reader.
+- **Quality measured, not assumed.** Measured prompt iterations took summary quality from 84 to 87 to 93. An A/B test of three prompt variants (96.5 vs. 94.8 baseline) then shipped at 98/100. Before trusting any score, I checked that the judge tells good summaries from bad ones (8/8).
+- **Caught my own eval contamination.** One prompt variant used an example from the golden set, which inflated its score. I found it, removed it and re-ran the comparison.
+- **Cost as a product feature.** About $0.015 per briefing, bounded by design (article caps, truncation, dedup) and tracked per user.
+- **Honest trade-offs.** The README explains why LangGraph earns its place here, and when it wouldn't.
+- **Built end to end with Claude Code:** 126 mocked tests, Docker, self-hostable with two secrets.
+
+**Known limits:** the golden set is small and synthetic (2 cases), so scores vary by a few points between runs. A larger set built from real articles would have been the next step.
+
+> **Status: complete, no longer actively developed.** The MVP works end to end, with scheduled daily delivery and an eval harness. I now use OpenBot for my daily briefings because it's simply easier. The repo stays up as a record of how it was built: the agent architecture, the eval harness and the cost controls.
 
 ---
 
@@ -128,7 +139,7 @@ The SQLite database lives on the `adhd_data` volume (`DB_PATH=/data/adhd.db` is 
 ## Testing & quality
 
 ```bash
-.venv/bin/python -m pytest -q          # 95 tests, fully mocked — no network/LLM
+.venv/bin/python -m pytest -q          # 126 tests, fully mocked — no network/LLM
 .venv/bin/ruff check src/ evals/        # lint
 ```
 
@@ -142,7 +153,7 @@ PYTHONPATH=src .venv/bin/python -m evals.prompt_variants    # A/B prompt compari
 
 Rule of thumb in this repo: **changing the summarizer prompt means re-running the eval** before committing.
 
-The harness is also maintained as a standalone project, `adhd-summary-evals`, where it is documented in more depth — the full rubric and the reasoning behind its weights, how the golden set is designed to be self-validating, and how to point the harness at a summarizer other than this one.
+The harness is also maintained as a separate private project for internal use.
 
 ## Cost control
 
@@ -181,7 +192,7 @@ docs/                # architecture, content guidelines, progress, dev guide
 
 More detail in [`docs/dev-guide.md`](docs/dev-guide.md) (setup, commands, where the prompts live).
 
-## Roadmap
+## What I'd do next if I continued
 
 - [ ] Tone-preset A/B in the eval harness.
 - [ ] *Retrieval* phase — searchable history of past briefings.
